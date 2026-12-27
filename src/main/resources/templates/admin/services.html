@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <link rel="icon" type="image/png" th:href="@{/images/favicon.png}">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Services — Admin</title>
+    <script>document.documentElement.setAttribute('data-theme','blueviolet');</script>
+    <link rel="stylesheet" th:href="@{/css/admin.css}">
+</head>
+<body>
+<div th:replace="~{admin/fragments :: topbar}"></div>
+<main>
+    <div class="head-row">
+        <div>
+            <h1>Services</h1>
+            <p class="sub" style="margin:0">These appear on the homepage. Changes go live immediately.</p>
+        </div>
+        <a class="btn" th:href="@{/admin/services/new}">+ Add Service</a>
+    </div>
+
+    <div class="flash" th:if="${message}" th:text="${message}"></div>
+
+    <div class="panel">
+        <p class="empty" th:if="${#lists.isEmpty(services)}">No services yet. Click “Add Service”.</p>
+        <table th:unless="${#lists.isEmpty(services)}">
+            <thead><tr><th>Order</th><th>Service</th><th>Description</th><th>Actions</th></tr></thead>
+            <tbody>
+            <tr th:each="s : ${services}">
+                <td th:text="${s.sortOrder}"></td>
+                <td><span th:text="${s.icon}"></span> <b th:text="${s.title}"></b></td>
+                <td th:text="${s.description}" style="color:var(--muted)"></td>
+                <td>
+                    <div class="row-actions">
+                        <a class="btn small ghost" th:href="@{/admin/services/{id}/edit(id=${s.id})}">Edit</a>
+                        <form th:action="@{/admin/services/{id}/delete(id=${s.id})}" method="post"
+                              onsubmit="return confirm('Delete this service from the website?')">
+                            <button class="btn small danger" type="submit">Delete</button>
+                        </form>
+                    </div>
+                </td>
+            </tr>
+            </tbody>
+        </table>
+    </div>
+</main>
+<script th:src="@{/js/main.js}"></script>
+</body>
+</html>

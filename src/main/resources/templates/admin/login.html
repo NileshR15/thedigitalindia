@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Login — The Digital India</title>
+    <link rel="icon" type="image/png" th:href="@{/images/favicon.png}">
+    <script>document.documentElement.setAttribute('data-theme','blueviolet');</script>
+    <link rel="stylesheet" th:href="@{/css/admin.css}">
+</head>
+<body>
+<div class="login-wrap">
+    <div class="login-card">
+        <span class="logo-lockup-wrap login-logo-wrap"><img class="login-logo" th:src="@{/images/logo.png}" alt="The Digital India — thedigitalindia.com" width="1182" height="521"><span class="logo-shine" aria-hidden="true"></span></span>
+        <h1 class="sr-only">The Digital India admin login</h1>
+        <p class="sub">Admin panel login</p>
+        <div class="error" th:if="${param.error}" style="text-align:center;margin-bottom:14px">
+            Invalid username or password.
+        </div>
+        <div class="flash" th:if="${param.logout}" style="text-align:center">You have been logged out.</div>
+        <form th:action="@{/admin/login}" method="post">
+            <div class="field">
+                <label for="username">Username</label>
+                <input id="username" name="username" type="text" autocomplete="username" required>
+            </div>
+            <div class="field">
+                <label for="password">Password</label>
+                <input id="password" name="password" type="password" autocomplete="current-password" required>
+            </div>
+            <button class="btn" type="submit">Login</button>
+        </form>
+        <p style="text-align:center;margin-top:18px"><a th:href="@{/}" style="color:var(--muted)">← Back to website</a></p>
+    </div>
+</div>
+<script th:src="@{/js/main.js}"></script>
+</body>
+</html>

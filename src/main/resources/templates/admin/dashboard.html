@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <link rel="icon" type="image/png" th:href="@{/images/favicon.png}">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard — Admin</title>
+    <script>document.documentElement.setAttribute('data-theme','blueviolet');</script>
+    <link rel="stylesheet" th:href="@{/css/admin.css}">
+</head>
+<body>
+<div th:replace="~{admin/fragments :: topbar}"></div>
+<main>
+    <h1>Welcome back 👋</h1>
+    <p class="sub">Manage your website content and customer enquiries from here.</p>
+
+    <div class="cards">
+        <div class="stat"><b th:text="${serviceCount}">0</b><small>Services on website</small></div>
+        <div class="stat"><b th:text="${enquiryCount}">0</b><small>Customer enquiries (leads)</small></div>
+    </div>
+
+    <div class="panel">
+        <div class="head-row">
+            <h2>Recent enquiries</h2>
+            <a class="btn small ghost" th:href="@{/admin/enquiries}">View all</a>
+        </div>
+        <p class="empty" th:if="${#lists.isEmpty(recentEnquiries)}">No enquiries yet. Share your website and leads will appear here.</p>
+        <table th:unless="${#lists.isEmpty(recentEnquiries)}">
+            <thead><tr><th>Name</th><th>Phone</th><th>Service</th><th>Received</th></tr></thead>
+            <tbody>
+            <tr th:each="e : ${recentEnquiries}">
+                <td th:text="${e.name}"></td>
+                <td th:text="${e.phone}"></td>
+                <td th:text="${e.service}"></td>
+                <td th:text="${#temporals.format(e.createdAt, 'dd MMM yyyy, hh:mm a')}"></td>
+            </tr>
+            </tbody>
+        </table>
+    </div>
+</main>
+<script th:src="@{/js/main.js}"></script>
+</body>
+</html>

@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<body>
+<header class="topbar" th:fragment="topbar">
+    <a class="logo" href="/admin" aria-label="The Digital India admin"><span class="logo-emblem-wrap" aria-hidden="true"><img class="logo-img" th:src="@{/images/logo-emblem.png}" alt="" width="512" height="512"><span class="logo-shine"></span></span><span class="logo-text">THE DIGITAL <span>INDIA</span></span><span class="admin-tag">· Admin</span></a>
+    <nav class="menu">
+        <a th:href="@{/admin}">Dashboard</a>
+        <a th:href="@{/admin/services}">Services</a>
+        <a th:href="@{/admin/enquiries}">Enquiries</a>
+        <a th:href="@{/admin/settings}">Site Settings</a>
+        <a th:href="@{/}" target="_blank">View Website ↗</a>
+        <form th:action="@{/admin/logout}" method="post" style="display:inline">
+            <button class="btn small ghost" type="submit">Logout</button>
+        </form>
+    </nav>
+</header>
+</body>
+</html>

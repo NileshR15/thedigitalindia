@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <link rel="icon" type="image/png" th:href="@{/images/favicon.png}">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Enquiries — Admin</title>
+    <script>document.documentElement.setAttribute('data-theme','blueviolet');</script>
+    <link rel="stylesheet" th:href="@{/css/admin.css}">
+</head>
+<body>
+<div th:replace="~{admin/fragments :: topbar}"></div>
+<main>
+    <h1>Customer Enquiries</h1>
+    <p class="sub">Leads submitted from the website contact form, newest first.</p>
+
+    <div class="flash" th:if="${message}" th:text="${message}"></div>
+
+    <div class="panel">
+        <p class="empty" th:if="${#lists.isEmpty(enquiries)}">No enquiries yet.</p>
+        <table th:unless="${#lists.isEmpty(enquiries)}">
+            <thead>
+            <tr><th>Name</th><th>Contact</th><th>Service</th><th>Message</th><th>Received</th><th></th></tr>
+            </thead>
+            <tbody>
+            <tr th:each="e : ${enquiries}">
+                <td><b th:text="${e.name}"></b></td>
+                <td>
+                    <span th:text="${e.phone}"></span><br>
+                    <span th:text="${e.email}" style="color:var(--muted)"></span>
+                </td>
+                <td th:text="${e.service}"></td>
+                <td th:text="${e.message}" style="color:var(--muted)"></td>
+                <td th:text="${#temporals.format(e.createdAt, 'dd MMM yyyy, hh:mm a')}"></td>
+                <td>
+                    <form th:action="@{/admin/enquiries/{id}/delete(id=${e.id})}" method="post"
+                          onsubmit="return confirm('Delete this enquiry?')">
+                        <button class="btn small danger" type="submit">Delete</button>
+                    </form>
+                </td>
+            </tr>
+            </tbody>
+        </table>
+    </div>
+</main>
+<script th:src="@{/js/main.js}"></script>
+</body>
+</html>

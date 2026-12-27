@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <link rel="icon" type="image/png" th:href="@{/images/favicon.png}">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title th:text="${service.id == null} ? 'Add Service — Admin' : 'Edit Service — Admin'">Service — Admin</title>
+    <script>document.documentElement.setAttribute('data-theme','blueviolet');</script>
+    <link rel="stylesheet" th:href="@{/css/admin.css}">
+</head>
+<body>
+<div th:replace="~{admin/fragments :: topbar}"></div>
+<main>
+    <h1 th:text="${service.id == null} ? 'Add Service' : 'Edit Service'">Service</h1>
+    <p class="sub">This is shown as a card in the Services section of the homepage.</p>
+
+    <div class="panel">
+        <form th:action="@{/admin/services/save}" th:object="${service}" method="post">
+            <input type="hidden" th:field="*{id}">
+            <div class="field">
+                <label for="title">Title *</label>
+                <input id="title" type="text" th:field="*{title}" placeholder="e.g. Bulk SMS">
+                <div class="error" th:if="${#fields.hasErrors('title')}" th:errors="*{title}"></div>
+            </div>
+            <div class="field">
+                <label for="icon">Icon (emoji)</label>
+                <input id="icon" type="text" th:field="*{icon}" placeholder="💬" maxlength="16">
+            </div>
+            <div class="field">
+                <label for="description">Description *</label>
+                <textarea id="description" rows="4" th:field="*{description}"
+                          placeholder="One or two lines about this service..."></textarea>
+                <div class="error" th:if="${#fields.hasErrors('description')}" th:errors="*{description}"></div>
+            </div>
+            <div class="field">
+                <label for="category">Category (filter)</label>
+                <select id="category" th:field="*{category}">
+                    <option value="sms">SMS Services</option>
+                    <option value="messaging">Messaging &amp; More</option>
+                    <option value="marketing">Digital Marketing</option>
+                </select>
+            </div>
+            <div class="field">
+                <label for="sortOrder">Display order (smaller = first)</label>
+                <input id="sortOrder" type="number" th:field="*{sortOrder}">
+            </div>
+            <div class="row-actions">
+                <button class="btn" type="submit">Save Service</button>
+                <a class="btn ghost" th:href="@{/admin/services}">Cancel</a>
+            </div>
+        </form>
+    </div>
+</main>
+<script th:src="@{/js/main.js}"></script>
+</body>
+</html>

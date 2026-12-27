@@ -1,0 +1,648 @@
+/* ============================================================
+   The Digital India — premium glassmorphism theme
+   Frosted-glass panels; 3 tap-to-change themes (default: Blue Violet Glass). Logo unchanged.
+   Company details from thedigitalindia.com
+   ============================================================ */
+:root{
+  --bg:#07051f;
+  --glass:rgba(255,255,255,.07);
+  --glass-strong:rgba(255,255,255,.12);
+  --glass-soft:rgba(255,255,255,.045);
+  --border:rgba(var(--a2),.32);
+  --border-bright:rgba(var(--a2l),.60);
+  --text:#f8f7ff;
+  --muted:#c4b5fd;
+  --accent:#3b82f6;
+  --accent2:#8b5cf6;
+  --accent3:#d946ef;
+  --a1:59,130,246;--a2:139,92,246;--a3:217,70,239;--a2l:167,139,250;
+  --bg1:#0b1035;--bg2:#1b0a33;--orb1-end:#1e3a8a;--orb2-end:#701a75;
+  --input-bg:rgba(11,10,40,.55);--input-bg-focus:rgba(11,10,40,.74);--placeholder:#a78bfa;
+  --panel-text:#ede9fe;--success-text:#ddd6fe;--btn-text:#fff;--check-text:#fff;
+  --radius:22px;
+  --blur:blur(18px) saturate(160%);
+  --shadow:0 18px 45px rgba(5,3,25,.55), inset 0 1px 0 rgba(255,255,255,.18);
+  --shadow-hover:0 26px 60px rgba(5,3,25,.65), inset 0 1px 0 rgba(255,255,255,.28);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:112px} /* anchor jumps clear the sticky nav */
+section[id],header[id],#quote{scroll-margin-top:112px}
+body{
+  font-family:'Segoe UI',system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;
+  color:var(--text);line-height:1.65;overflow-x:hidden;min-height:100vh;
+  background:
+    radial-gradient(1100px 650px at 12% -8%, rgba(var(--a1),.42), transparent 60%),
+    radial-gradient(950px 620px at 88% 6%, rgba(var(--a2),.36), transparent 60%),
+    radial-gradient(900px 700px at 50% 108%, rgba(var(--a3),.30), transparent 62%),
+    radial-gradient(700px 500px at 95% 78%, rgba(var(--a3),.20), transparent 60%),
+    linear-gradient(160deg,var(--bg1) 0%,var(--bg) 45%,var(--bg2) 100%);
+  background-attachment:fixed;
+}
+::selection{background:rgba(var(--a2),.65);color:var(--btn-text)}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:1160px;margin:0 auto;padding:0 22px}
+
+/* floating colour orbs behind the glass */
+body::before,body::after{content:"";position:fixed;border-radius:50%;filter:blur(90px);z-index:-1;pointer-events:none}
+body::before{width:520px;height:520px;top:-160px;left:-120px;opacity:.75;
+  background:radial-gradient(circle at 35% 35%,var(--accent),var(--orb1-end) 70%);animation:drift 16s ease-in-out infinite alternate}
+body::after{width:460px;height:460px;bottom:-190px;right:-110px;opacity:.65;
+  background:radial-gradient(circle at 35% 35%,var(--accent3),var(--orb2-end) 72%);animation:drift 20s ease-in-out infinite alternate-reverse}
+@keyframes drift{from{transform:translate(0,0) scale(1)}to{transform:translate(70px,50px) scale(1.12)}}
+
+/* shared frosted-glass surface */
+.stat,.card,.panel,form.enquiry,.badge,.socials a,.info-line{
+  background:linear-gradient(145deg,var(--glass-strong),var(--glass-soft));
+  border:1px solid var(--border);
+  box-shadow:var(--shadow);
+  -webkit-backdrop-filter:var(--blur);
+  backdrop-filter:var(--blur);
+}
+
+/* ---------- glass navbar ---------- */
+nav{position:sticky;top:14px;z-index:50;margin:14px auto 0;max-width:1160px;width:calc(100% - 28px);
+  border-radius:20px;border:1px solid var(--border);
+  background:linear-gradient(145deg,rgba(255,255,255,.13),rgba(255,255,255,.05));
+  box-shadow:var(--shadow);
+  -webkit-backdrop-filter:var(--blur);backdrop-filter:var(--blur)}
+.nav-in{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:13px 20px}
+.logo{display:inline-flex;align-items:center;gap:12px;font-size:1.02rem;font-weight:750;letter-spacing:.22em;color:var(--text)}
+.logo-text{white-space:nowrap}
+.logo-img{height:54px;width:54px;object-fit:cover;border-radius:50%;border:1px solid rgba(var(--a2l),.60);box-shadow:0 0 22px rgba(var(--a2),.38),0 6px 18px rgba(0,0,0,.35)}
+.footer-logo{justify-content:center}.footer-logo-img{height:88px;width:auto;max-width:92vw;object-fit:contain;border-radius:18px;border:1px solid rgba(var(--a2l),.40);box-shadow:0 0 34px rgba(var(--a2),.30)}
+.logo-text span{background:linear-gradient(90deg,var(--accent),var(--accent3));-webkit-background-clip:text;background-clip:text;color:transparent}
+footer .logo{font-size:1.1rem}
+.nav-links{display:flex;gap:10px;align-items:center}
+.nav-links a{color:var(--muted);font-weight:650;padding:9px 15px;border-radius:999px;transition:background .25s,color .25s}
+.nav-links a:hover{color:var(--text);background:rgba(255,255,255,.12)}
+@media(max-width:760px){.nav-links a:not(.btn){display:none}.logo{font-size:.8rem;letter-spacing:.14em;gap:9px}.logo-img{height:44px;width:44px}.footer-logo-img{height:78px}}
+
+/* ---------- glass buttons ---------- */
+.btn{position:relative;display:inline-block;padding:13px 28px;border-radius:999px;font-weight:750;border:1px solid rgba(var(--a2l),.65);
+  cursor:pointer;overflow:hidden;color:var(--btn-text);font:inherit;text-align:center;
+  background:linear-gradient(120deg,rgba(var(--a1),.92),rgba(var(--a2),.92) 55%,rgba(var(--a3),.92));
+  box-shadow:0 14px 34px rgba(var(--a2),.36), inset 0 1px 0 rgba(255,255,255,.45);
+  -webkit-backdrop-filter:blur(10px) saturate(150%);backdrop-filter:blur(10px) saturate(150%);
+  transition:transform .25s,box-shadow .25s,background .25s}
+.btn::after{content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent 30%,rgba(255,255,255,.45) 50%,transparent 70%);
+  transform:translateX(-120%);transition:transform .6s}
+.btn:hover{transform:translateY(-3px);box-shadow:0 20px 44px rgba(var(--a2),.36), inset 0 1px 0 rgba(255,255,255,.55)}
+.btn:hover::after{transform:translateX(120%)}
+.btn:active{transform:translateY(-1px)}
+.btn.ghost{background:linear-gradient(145deg,rgba(255,255,255,.14),rgba(255,255,255,.05));color:var(--text);
+  border:1px solid var(--border-bright);box-shadow:var(--shadow)}
+.btn.ghost:hover{background:linear-gradient(145deg,rgba(255,255,255,.22),rgba(255,255,255,.08))}
+.btn:focus-visible,a:focus-visible{outline:2px solid var(--accent3);outline-offset:3px}
+
+/* ---------- hero ---------- */
+.hero{padding:92px 22px 76px;text-align:center;position:relative}
+.badge{display:inline-block;padding:8px 18px;border-radius:999px;color:var(--text);
+  font-size:.87rem;font-weight:650;margin-bottom:24px}
+.hero h1{font-size:clamp(2.4rem,6vw,4.3rem);line-height:1.1;font-weight:900;max-width:900px;margin:0 auto 20px;
+  text-shadow:0 6px 34px rgba(var(--a2),.50)}
+.hero h1 em{font-style:normal;background:linear-gradient(90deg,var(--accent),var(--accent2),var(--accent3));
+  -webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p{color:var(--muted);font-size:1.16rem;max-width:720px;margin:0 auto 36px}
+.hero-cta{display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
+.stats{display:flex;gap:18px;justify-content:center;flex-wrap:wrap;margin-top:40px}
+.stat{border-radius:var(--radius);padding:22px 36px;min-width:170px;transition:transform .3s,border-color .3s,box-shadow .3s}
+.stat:hover{transform:translateY(-5px);border-color:var(--border-bright);box-shadow:var(--shadow-hover)}
+.stat b{font-size:1.75rem;display:block;
+  background:linear-gradient(90deg,var(--text),var(--accent3));-webkit-background-clip:text;background-clip:text;color:transparent}
+.stat small{color:var(--muted)}
+
+/* ---------- sections & glass cards ---------- */
+section{padding:78px 0}
+.sec-head{text-align:center;margin-bottom:48px}
+.sec-head h2{font-size:clamp(1.9rem,4vw,2.7rem);font-weight:850;margin-bottom:10px}
+.sec-head p{color:var(--muted);max-width:680px;margin:0 auto}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:22px}
+.card{position:relative;border-radius:var(--radius);padding:32px;overflow:hidden;
+  transition:transform .3s,border-color .3s,box-shadow .3s}
+.card::before{content:"";position:absolute;inset:0;pointer-events:none;
+  background:linear-gradient(140deg,rgba(255,255,255,.16),transparent 42%)}
+.card:hover{transform:translateY(-7px);border-color:rgba(var(--a2),.70);box-shadow:var(--shadow-hover)}
+.card .icon{font-size:2.1rem;width:66px;height:66px;display:grid;place-items:center;border-radius:19px;margin-bottom:18px;
+  background:linear-gradient(145deg,rgba(var(--a2),.38),rgba(var(--a3),.38));
+  border:1px solid rgba(255,255,255,.28);box-shadow:inset 0 1px 0 rgba(255,255,255,.4),0 12px 26px rgba(var(--a2),.42);
+  -webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+.card h3{font-size:1.26rem;margin-bottom:8px}
+.card p{color:var(--muted)}
+
+/* ---------- why us ---------- */
+.why{display:grid;grid-template-columns:1.1fr .9fr;gap:44px;align-items:center}
+@media(max-width:860px){.why{grid-template-columns:1fr}}
+.why h2{font-size:clamp(1.9rem,4vw,2.6rem);font-weight:850;margin-bottom:16px}
+.why p{color:var(--muted);margin-bottom:14px}
+.why b{color:var(--text)}
+.checks{list-style:none;margin-top:8px}
+.checks li{padding:9px 0 9px 36px;position:relative}
+.checks li::before{content:"✓";position:absolute;left:0;top:8px;width:24px;height:24px;border-radius:50%;
+  background:linear-gradient(145deg,rgba(var(--a2l),.95),rgba(var(--a2),.95));color:var(--check-text);font-weight:900;
+  display:grid;place-items:center;font-size:.8rem;border:1px solid rgba(255,255,255,.4);
+  box-shadow:0 8px 18px rgba(var(--a2),.38)}
+.panel{position:relative;border-radius:26px;padding:40px;overflow:hidden;
+  background:linear-gradient(150deg,rgba(var(--a2),.26),rgba(var(--a3),.16) 55%,rgba(var(--a2l),.22))}
+.panel::before{content:"";position:absolute;inset:0;pointer-events:none;
+  background:linear-gradient(140deg,rgba(255,255,255,.18),transparent 45%)}
+.panel h3{font-size:1.52rem;margin-bottom:10px}
+.panel p{color:var(--panel-text)}
+
+/* ---------- contact ---------- */
+.contact{display:grid;grid-template-columns:.9fr 1.1fr;gap:44px;align-items:start}
+@media(max-width:860px){.contact{grid-template-columns:1fr}}
+.contact-info p{color:var(--muted);margin-bottom:18px}
+.info-line{display:flex;gap:14px;align-items:center;padding:15px 18px;border-radius:16px;margin-bottom:12px;
+  transition:transform .25s,border-color .25s}
+.info-line:hover{transform:translateX(4px);border-color:var(--border-bright)}
+.info-line .icon{font-size:1.25rem;width:42px;height:42px;flex:0 0 42px;display:grid;place-items:center;border-radius:13px;
+  background:linear-gradient(145deg,rgba(255,255,255,.18),rgba(255,255,255,.05));
+  border:1px solid rgba(255,255,255,.24)}
+.info-line a{font-weight:700}
+.info-line a:hover{color:var(--accent3)}
+.socials{display:flex;gap:10px;margin-top:18px;flex-wrap:wrap}
+.socials a{padding:9px 18px;border-radius:999px;color:var(--muted);font-weight:650;transition:color .25s,transform .25s,border-color .25s}
+.socials a:hover{color:var(--text);transform:translateY(-2px);border-color:var(--border-bright)}
+
+/* ---------- glass enquiry form ---------- */
+form.enquiry{position:relative;border-radius:26px;padding:36px;overflow:hidden}
+form.enquiry::before{content:"";position:absolute;inset:0;pointer-events:none;
+  background:linear-gradient(140deg,rgba(255,255,255,.14),transparent 42%)}
+.field{margin-bottom:16px;position:relative}
+label{display:block;font-weight:650;margin-bottom:6px;font-size:.95rem}
+input,select,textarea{width:100%;padding:13px 16px;border-radius:14px;border:1px solid var(--border);
+  background:var(--input-bg);color:var(--text);font:inherit;
+  -webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);
+  transition:border-color .25s,box-shadow .25s,background .25s}
+input::placeholder,textarea::placeholder{color:var(--placeholder)}
+select option{color:#111}
+input:focus,select:focus,textarea:focus{outline:none;border-color:rgba(var(--a2),.85);
+  background:var(--input-bg-focus);box-shadow:0 0 0 4px rgba(var(--a2),.20)}
+.error{color:#ff9aa4;font-size:.88rem;margin-top:4px}
+.success{background:linear-gradient(145deg,rgba(var(--a2),.26),rgba(var(--a2),.12));
+  border:1px solid rgba(var(--a2),.60);color:var(--success-text);padding:14px 18px;border-radius:14px;
+  margin-bottom:18px;font-weight:650;position:relative;
+  -webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
+
+/* ---------- footer ---------- */
+footer{margin:30px auto 22px;max-width:1160px;width:calc(100% - 28px);border-radius:22px;
+  border:1px solid var(--border);color:var(--muted);text-align:center;padding:36px 22px;
+  background:linear-gradient(145deg,rgba(255,255,255,.10),rgba(255,255,255,.04));
+  box-shadow:var(--shadow);-webkit-backdrop-filter:var(--blur);backdrop-filter:var(--blur)}
+footer{text-align:left}
+.footer-grid{display:grid;grid-template-columns:1fr 1.4fr;gap:48px;text-align:left}
+.footer-about p{color:var(--muted);max-width:420px;margin:16px 0 20px}
+.footer-logo{justify-content:flex-start}
+.footer-services h3{font-size:1.25rem;margin-bottom:18px;color:var(--text)}
+.footer-services ul{list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:12px 36px}
+.footer-services a{color:var(--muted);transition:color .25s}
+.footer-services a:hover{color:var(--text)}
+.footer-bottom{border-top:1px solid var(--border);margin-top:38px;padding-top:22px;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;color:var(--muted)}
+.footer-legal{display:flex;gap:28px;font-weight:700;font-size:.85rem;letter-spacing:.04em}
+.footer-legal a:hover{color:var(--text)}
+@media(max-width:860px){.footer-grid{grid-template-columns:1fr}.footer-services ul{grid-template-columns:1fr 1fr}}
+@media(max-width:520px){.footer-services ul{grid-template-columns:1fr}}
+
+/* reveal-on-scroll (main.js adds .visible). Hidden state only when JS is on
+   (html.js from the head script) so cards can never stay invisible. */
+html.js .reveal{opacity:0;transform:translateY(24px);transition:opacity .7s,transform .7s}
+html.js .reveal.visible{opacity:1;transform:none}
+.services-empty{text-align:center;color:var(--muted);padding:34px 22px;border:1px dashed var(--border-bright);border-radius:var(--radius)}
+
+@media(max-width:560px){
+  .hero{padding:64px 18px 56px}
+  section{padding:56px 0}
+  .stat{min-width:calc(50% - 12px);padding:18px 16px}
+  .card,form.enquiry,.panel{padding:26px 22px}
+}
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  html{scroll-behavior:auto}
+  html.js .reveal{opacity:1;transform:none}
+}
+
+/* New generated imagery */
+/* Space-like framed glass photo cards: centred, never full-bleed/oversized */
+.site-img{display:block;width:100%;height:100%;border-radius:18px;object-fit:cover;object-position:center}
+.hero-img{max-width:920px;width:100%;margin:40px auto 0;aspect-ratio:16/9;padding:10px;border-radius:28px;
+  background:linear-gradient(145deg,rgba(255,255,255,.16),rgba(255,255,255,.05));
+  border:1px solid rgba(var(--a2l),.45);box-shadow:0 28px 70px rgba(0,0,0,.48),inset 0 1px 0 rgba(255,255,255,.35);
+  -webkit-backdrop-filter:var(--blur);backdrop-filter:var(--blur)}
+.hero-img .site-img{border-radius:20px}
+.about-img{max-width:640px;margin:24px 0;aspect-ratio:16/10;padding:8px;border-radius:24px;
+  background:linear-gradient(145deg,rgba(255,255,255,.14),rgba(255,255,255,.05));
+  border:1px solid rgba(var(--a2l),.40);box-shadow:0 22px 55px rgba(0,0,0,.42),inset 0 1px 0 rgba(255,255,255,.30)}
+.about-img .site-img{border-radius:17px}
+@media(max-width:760px){.site-img{border-radius:14px}.hero-img{margin-top:28px;padding:7px;border-radius:22px}.hero-img .site-img{border-radius:16px}.about-img{padding:6px;border-radius:20px}}
+
+/* ============================================================
+   3 tap-to-change themes (Theme button above WhatsApp button)
+   01 Blue-Violet Glass (default) · 02 Vaporwave Pastel · 03 Cyan Teal
+   JS sets <html data-theme="..."> and resets to Blue-Violet Glass on reload, like the Space website.
+   ============================================================ */
+body{transition:background .45s ease,color .45s ease}
+
+/* 01 BLUE VIOLET GLASS — deep navy/indigo, blue, violet, fuchsia (default) */
+html[data-theme="blueviolet"]{
+  --bg:#07051f;--bg1:#0b1035;--bg2:#1b0a33;--orb1-end:#1e3a8a;--orb2-end:#701a75;
+  --a1:59,130,246;--a2:139,92,246;--a3:217,70,239;--a2l:167,139,250;
+  --accent:#3b82f6;--accent2:#8b5cf6;--accent3:#d946ef;
+  --text:#f8f7ff;--muted:#c4b5fd;--placeholder:#a78bfa;--panel-text:#ede9fe;--success-text:#ddd6fe;
+  --glass:rgba(255,255,255,.07);--glass-strong:rgba(255,255,255,.12);--glass-soft:rgba(255,255,255,.045);
+  --border:rgba(139,92,246,.34);--border-bright:rgba(167,139,250,.62);
+  --shadow:0 18px 45px rgba(5,3,25,.58), inset 0 1px 0 rgba(255,255,255,.18);
+  --shadow-hover:0 26px 60px rgba(5,3,25,.68), inset 0 1px 0 rgba(255,255,255,.28);
+  --input-bg:rgba(11,10,40,.55);--input-bg-focus:rgba(11,10,40,.74);--btn-text:#fff;--check-text:#fff;
+}
+/* 02 VAPORWAVE PASTEL — pastel pink/lavender/periwinkle sky, peach sun, purple-pink neon grid (light) */
+html[data-theme="vaporwave"]{
+  --bg:#f6d7ea;--bg1:#c9d4f6;--bg2:#f9c9dc;--orb1-end:#a5b4fc;--orb2-end:#f9a8d4;
+  --a1:236,72,153;--a2:168,85,247;--a3:251,146,60;--a2l:192,132,252;
+  --accent:#db2777;--accent2:#9333ea;--accent3:#ea580c;
+  --text:#2e1065;--muted:#5b3a7a;--placeholder:#7c5c9e;--panel-text:#3b1470;--success-text:#581c87;
+  --glass:rgba(255,255,255,.38);--glass-strong:rgba(255,255,255,.54);--glass-soft:rgba(255,255,255,.26);
+  --border:rgba(168,85,247,.38);--border-bright:rgba(147,51,234,.66);
+  --shadow:0 18px 45px rgba(88,28,135,.20), inset 0 1px 0 rgba(255,255,255,.70);
+  --shadow-hover:0 26px 60px rgba(88,28,135,.28), inset 0 1px 0 rgba(255,255,255,.85);
+  --input-bg:rgba(255,255,255,.58);--input-bg-focus:rgba(255,255,255,.82);--btn-text:#2e1065;--check-text:#fff;
+}
+/* 03 CYAN TEAL — deep ocean navy, cyan, teal, emerald glass (matches Space) */
+html[data-theme="cyan"]{
+  --bg:#02141c;--bg1:#04222e;--bg2:#03251f;--orb1-end:#155e75;--orb2-end:#065f46;
+  --a1:34,211,238;--a2:20,184,166;--a3:52,211,153;--a2l:103,232,249;
+  --accent:#22d3ee;--accent2:#14b8a6;--accent3:#34d399;
+  --text:#f0fdfa;--muted:#99f6e4;--placeholder:#5eead4;--panel-text:#ccfbf1;--success-text:#a7f3d0;
+  --glass:rgba(255,255,255,.07);--glass-strong:rgba(255,255,255,.12);--glass-soft:rgba(255,255,255,.045);
+  --border:rgba(20,184,166,.36);--border-bright:rgba(103,232,249,.64);
+  --shadow:0 18px 45px rgba(2,20,28,.62), inset 0 1px 0 rgba(255,255,255,.18);
+  --shadow-hover:0 26px 60px rgba(2,20,28,.72), inset 0 1px 0 rgba(255,255,255,.28);
+  --input-bg:rgba(4,34,46,.55);--input-bg-focus:rgba(4,34,46,.74);--btn-text:#fff;--check-text:#fff;
+}
+
+/* ---------- floating Theme + WhatsApp buttons (bottom-right) ---------- */
+.floating-actions{position:fixed;right:18px;bottom:18px;z-index:200;display:flex;flex-direction:column;align-items:flex-end;gap:12px}
+.theme-btn,.whatsapp-btn{display:inline-flex;align-items:center;gap:10px;padding:14px 24px;border-radius:999px;
+  font:inherit;font-weight:750;font-size:1rem;cursor:pointer;text-decoration:none;white-space:nowrap;
+  box-shadow:0 16px 38px rgba(0,0,0,.38), inset 0 1px 0 rgba(255,255,255,.35);
+  transition:transform .25s,box-shadow .25s}
+.theme-btn{gap:6px;padding:8px 14px;font-size:.85rem;font-weight:700;line-height:1.15;
+  color:var(--btn-text);border:1px solid rgba(var(--a2l),.65);
+  background:linear-gradient(120deg,rgba(var(--a1),.94),rgba(var(--a2),.94) 55%,rgba(var(--a3),.94));
+  -webkit-backdrop-filter:blur(10px) saturate(150%);backdrop-filter:blur(10px) saturate(150%)}
+.theme-dots{display:inline-flex;gap:3px;align-items:center}
+.theme-dots .dot{width:7px;height:7px;border-radius:50%;border:1px solid rgba(255,255,255,.65)}
+.theme-dots .dot-1{background:linear-gradient(135deg,#3b82f6,#8b5cf6)}
+.theme-dots .dot-2{background:linear-gradient(135deg,#f9a8d4,#a855f7)}
+.theme-dots .dot-3{background:linear-gradient(135deg,#22d3ee,#34d399)}
+.theme-dots .dot{opacity:.45;transition:opacity .25s,transform .25s}
+.theme-dots .dot.on{opacity:1;transform:scale(1.35)}
+.whatsapp-btn{color:#4be38a;background:linear-gradient(145deg,rgba(6,60,42,.94),rgba(4,44,32,.94));
+  border:1px solid rgba(75,227,138,.45)}
+.whatsapp-btn svg{width:24px;height:24px;flex:0 0 24px;fill:#4be38a}
+.theme-btn:hover,.whatsapp-btn:hover{transform:translateY(-3px)}
+.theme-btn:focus-visible,.whatsapp-btn:focus-visible{outline:2px solid rgba(var(--a2l),.9);outline-offset:3px}
+/* ---------- glossy glass mouse cursor ---------- */
+/* Native cursor stays visible; these are decorative layers only. */
+.glossy-cursor,.glossy-cursor-dot,.glossy-cursor-glow{
+  position:fixed;left:0;top:0;pointer-events:none;border-radius:50%;
+  opacity:0;will-change:transform,opacity;z-index:9999}
+.glossy-cursor{
+  width:38px;height:38px;margin:-19px 0 0 -19px;
+  background:
+    radial-gradient(circle at 32% 26%,rgba(255,255,255,.95) 0 8%,rgba(255,255,255,.38) 18%,transparent 42%),
+    radial-gradient(circle at 50% 55%,rgba(var(--a2l),.20),rgba(var(--a3),.14) 58%,rgba(var(--a1),.08));
+  border:1.5px solid rgba(var(--a2l),.85);
+  box-shadow:
+    0 0 10px rgba(var(--a2),.32),0 0 24px rgba(var(--a3),.18),
+    inset 0 1px 2px rgba(255,255,255,.95),inset 0 -6px 10px rgba(var(--a3),.18),
+    inset 6px 0 12px rgba(255,255,255,.18);
+  -webkit-backdrop-filter:blur(2px) saturate(160%);backdrop-filter:blur(2px) saturate(160%);
+  transition:width .22s ease,height .22s ease,margin .22s ease,opacity .25s ease,border-color .22s ease,box-shadow .22s ease}
+.glossy-cursor::after{content:"";position:absolute;left:7px;top:5px;width:13px;height:8px;border-radius:50%;
+  background:radial-gradient(ellipse at center,rgba(255,255,255,.98),rgba(255,255,255,0) 70%);
+  transform:rotate(-28deg)}
+.glossy-cursor-dot{
+  width:8px;height:8px;margin:-4px 0 0 -4px;z-index:10000;
+  background:radial-gradient(circle at 35% 30%,#fff 0 22%,rgba(var(--a2l),.95) 45%,rgba(var(--a2),.9));
+  box-shadow:0 0 6px rgba(var(--a2),.55),0 0 12px rgba(var(--a3),.35);
+  transition:opacity .25s ease,width .18s ease,height .18s ease,margin .18s ease}
+.glossy-cursor-glow{
+  width:76px;height:76px;margin:-38px 0 0 -38px;z-index:9998;filter:blur(14px);
+  background:radial-gradient(circle,rgba(var(--a2),.18),rgba(var(--a3),.10) 45%,transparent 70%);
+  transition:opacity .35s ease}
+.glossy-cursor.is-visible,.glossy-cursor-dot.is-visible{opacity:1}
+.glossy-cursor-glow.is-visible{opacity:.55}
+.glossy-cursor.is-hover{width:58px;height:58px;margin:-29px 0 0 -29px;
+  border-color:rgba(255,255,255,.95);
+  box-shadow:0 0 14px rgba(var(--a2),.45),0 0 32px rgba(var(--a3),.28),
+    inset 0 1px 3px rgba(255,255,255,1),inset 0 -8px 12px rgba(var(--a3),.22)}
+.glossy-cursor.is-down{width:26px;height:26px;margin:-13px 0 0 -13px}
+.glossy-cursor.is-text{width:22px;height:22px;margin:-11px 0 0 -11px;opacity:.55}
+.glossy-cursor-dot.is-down{width:5px;height:5px;margin:-2.5px 0 0 -2.5px}
+@media(hover:none),(pointer:coarse){
+  .glossy-cursor,.glossy-cursor-dot,.glossy-cursor-glow{display:none!important}
+}
+@media(prefers-reduced-motion:reduce){
+  .glossy-cursor,.glossy-cursor-dot,.glossy-cursor-glow{display:none!important}
+}
+
+/* ---------- box shine on hover (thoda shine) ---------- */
+/* Soft radial highlight follows the mouse inside boxes; subtle theme border glow. */
+.card,.stat,.panel,form.enquiry,.info-line{--mx:50%;--my:50%}
+.stat,.info-line{position:relative;overflow:hidden}
+.card::after,.stat::after,.panel::after,form.enquiry::after,.info-line::after{
+  content:"";position:absolute;inset:0;pointer-events:none;border-radius:inherit;
+  background:
+    radial-gradient(320px circle at var(--mx) var(--my),rgba(255,255,255,.16),rgba(var(--a2l),.10) 34%,transparent 62%),
+    linear-gradient(115deg,transparent 42%,rgba(255,255,255,.07) 50%,transparent 58%);
+  background-position:0 0,140% 0;background-size:auto,260% 100%;background-repeat:no-repeat;
+  opacity:0;transition:opacity .35s ease,background-position .8s ease}
+@media(hover:hover) and (pointer:fine){
+  .card:hover::after,.stat:hover::after,.panel:hover::after,
+  form.enquiry:hover::after,.info-line:hover::after{opacity:1;background-position:0 0,-40% 0}
+  .panel:hover,form.enquiry:hover{border-color:rgba(var(--a2),.55);
+    box-shadow:var(--shadow-hover),0 0 0 1px rgba(var(--a2l),.14),0 14px 38px rgba(var(--a2),.16)}
+  .info-line:hover{box-shadow:0 10px 26px rgba(var(--a2),.14)}
+}
+.panel,form.enquiry{transition:transform .3s,border-color .3s,box-shadow .3s}
+@media(hover:hover) and (pointer:fine){.panel:hover,form.enquiry:hover{transform:translateY(-3px)}}
+@media(prefers-reduced-motion:reduce){
+  .card::after,.stat::after,.panel::after,form.enquiry::after,.info-line::after{display:none}
+  .panel:hover,form.enquiry:hover{transform:none}
+}
+
+/* ---------- glossy cursor: smaller + round (gol) ring, rotating shine arc ---------- */
+.glossy-cursor{width:27px;height:27px;margin:-13.5px 0 0 -13.5px;border-radius:50%}
+.glossy-cursor::after{left:5px;top:4px;width:10px;height:6px;border-radius:50%}
+.glossy-cursor.is-hover{width:40px;height:40px;margin:-20px 0 0 -20px;border-radius:50%}
+.glossy-cursor.is-down{width:20px;height:20px;margin:-10px 0 0 -10px;border-radius:50%}
+.glossy-cursor.is-text{width:18px;height:18px;margin:-9px 0 0 -9px;border-radius:50%}
+.glossy-cursor-glow{width:60px;height:60px;margin:-30px 0 0 -30px;border-radius:50%}
+.glossy-cursor-arc{position:absolute;inset:-2px;border-radius:50%;pointer-events:none;
+  background:conic-gradient(from 0deg,transparent 0 58%,rgba(var(--a2),.85) 74%,rgba(255,255,255,.98) 84%,rgba(var(--a3),.75) 92%,transparent 100%);
+  -webkit-mask:radial-gradient(farthest-side,transparent calc(100% - 3px),#000 calc(100% - 2px));
+  mask:radial-gradient(farthest-side,transparent calc(100% - 3px),#000 calc(100% - 2px));
+  animation:glossy-arc-spin 3.6s linear infinite}
+.glossy-cursor.is-hover .glossy-cursor-arc{animation-duration:1.4s}
+@keyframes glossy-arc-spin{to{transform:rotate(360deg)}}
+.glossy-cursor-dot{width:5px;height:5px;margin:-2.5px 0 0 -2.5px;border-radius:50%;
+  background:radial-gradient(circle at 35% 30%,#fff 0 26%,rgba(var(--a2l),.95) 52%,rgba(var(--a3),.92))}
+.glossy-cursor-dot.is-down{width:3.5px;height:3.5px;margin:-1.75px 0 0 -1.75px;border-radius:50%}
+@media(prefers-reduced-motion:reduce){.glossy-cursor-arc{animation:none}}
+
+/* ---------- 02 Vaporwave Pastel: sky, striped-sun glow, neon grid (light theme) ---------- */
+html[data-theme="vaporwave"] body{
+  background:
+    radial-gradient(560px 380px at 50% 18%, rgba(255,214,165,.85), rgba(249,168,212,.35) 55%, transparent 72%),
+    repeating-linear-gradient(0deg, rgba(168,85,247,.15) 0 1px, transparent 1px 52px),
+    repeating-linear-gradient(90deg, rgba(168,85,247,.15) 0 1px, transparent 1px 52px),
+    linear-gradient(180deg,#b9c8f2 0%,#d9c8f2 30%,#f3c6e3 58%,#f9d3c0 82%,#e9c6f2 100%);
+  background-attachment:fixed;
+}
+html[data-theme="vaporwave"] body::before{opacity:.45}
+html[data-theme="vaporwave"] body::after{opacity:.42}
+html[data-theme="vaporwave"] nav,
+html[data-theme="vaporwave"] footer{background:linear-gradient(145deg,rgba(255,255,255,.55),rgba(255,255,255,.30))}
+html[data-theme="vaporwave"] .nav-links a:hover{background:rgba(255,255,255,.55)}
+html[data-theme="vaporwave"] .btn.ghost{background:linear-gradient(145deg,rgba(255,255,255,.60),rgba(255,255,255,.34))}
+html[data-theme="vaporwave"] .btn.ghost:hover{background:linear-gradient(145deg,rgba(255,255,255,.78),rgba(255,255,255,.46))}
+html[data-theme="vaporwave"] .hero h1{text-shadow:0 4px 26px rgba(236,72,153,.30)}
+html[data-theme="vaporwave"] .stat b{background:linear-gradient(90deg,#581c87,#db2777);-webkit-background-clip:text;background-clip:text}
+html[data-theme="vaporwave"] .error{color:#be123c}
+html[data-theme="vaporwave"] .site-img{box-shadow:0 24px 55px rgba(88,28,135,.30)}
+html[data-theme="vaporwave"] .glossy-cursor{border-color:rgba(147,51,234,.78);
+  box-shadow:0 0 10px rgba(236,72,153,.35),0 0 24px rgba(168,85,247,.22),
+    inset 0 1px 2px rgba(255,255,255,.95),inset 0 -6px 10px rgba(236,72,153,.20)}
+html[data-theme="vaporwave"] ::selection{background:rgba(236,72,153,.45);color:#2e1065}
+
+/* ---------- animated logo + animated images ---------- */
+/* Logo emblem: gentle float, expanding signal rings, periodic glossy shine.
+   Transform/opacity only; colours come from the theme accent variables. */
+.logo-emblem-wrap{position:relative;display:inline-grid;place-items:center;flex:0 0 auto;border-radius:50%}
+.logo-emblem-wrap::before,.logo-emblem-wrap::after{content:"";position:absolute;inset:0;border-radius:50%;
+  border:1px solid rgba(var(--a2l),.55);pointer-events:none;opacity:0;
+  animation:logo-signal-ring 3.6s ease-out infinite}
+.logo-emblem-wrap::after{animation-delay:1.8s}
+@keyframes logo-signal-ring{
+  0%{transform:scale(1);opacity:.55}
+  70%{opacity:.12}
+  100%{transform:scale(1.45);opacity:0}}
+.logo-emblem-wrap .logo-img{animation:logo-float 5s ease-in-out infinite}
+@keyframes logo-float{
+  0%,100%{transform:translateY(0) scale(1)}
+  50%{transform:translateY(-2.5px) scale(1.03)}}
+.logo-shine{position:absolute;inset:0;border-radius:inherit;overflow:hidden;pointer-events:none}
+.logo-emblem-wrap .logo-shine{border-radius:50%}
+.logo-shine::after{content:"";position:absolute;top:-20%;bottom:-20%;left:0;width:45%;
+  background:linear-gradient(115deg,transparent,rgba(255,255,255,.55),transparent);
+  transform:translateX(-180%) skewX(-18deg);opacity:0;
+  animation:logo-shine-sweep 6.5s ease-in-out infinite}
+@keyframes logo-shine-sweep{
+  0%,72%{transform:translateX(-180%) skewX(-18deg);opacity:0}
+  78%{opacity:1}
+  88%,100%{transform:translateX(320%) skewX(-18deg);opacity:0}}
+/* Full lockup (footer): soft float + shine sweep + faint expanding outline */
+.logo-lockup-wrap{position:relative;display:inline-block;border-radius:18px;max-width:92vw}
+.logo-lockup-wrap::before{content:"";position:absolute;inset:0;border-radius:18px;pointer-events:none;
+  border:1px solid rgba(var(--a2l),.45);opacity:0;animation:logo-signal-ring 4.4s ease-out infinite}
+.logo-lockup-wrap .footer-logo-img{display:block;animation:logo-float 6s ease-in-out infinite}
+.logo-lockup-wrap .logo-shine{border-radius:18px}
+.logo-lockup-wrap .logo-shine::after{animation-duration:7.5s}
+
+/* Images: wrapper clips a slow Ken Burns zoom/pan; reveal stays on wrapper */
+.anim-img-wrap{position:relative;overflow:hidden;border-radius:24px;
+  border:1px solid rgba(var(--a2),.35);box-shadow:0 24px 60px rgba(0,0,0,.50)}
+.anim-img-wrap .site-img{width:100%;height:100%;border:0;border-radius:0;box-shadow:none;
+  transform:scale(1.08);will-change:transform}
+.kenburns-hero{animation:kenburns-a 20s ease-in-out infinite alternate}
+.kenburns-services{animation:kenburns-b 24s ease-in-out infinite alternate}
+.kenburns-about{animation:kenburns-c 22s ease-in-out infinite alternate}
+@keyframes kenburns-a{from{transform:scale(1.06) translate(0,0)}to{transform:scale(1.16) translate(-1.6%,-2.2%)}}
+@keyframes kenburns-b{from{transform:scale(1.15) translate(1.5%,1%)}to{transform:scale(1.06) translate(-1%,-1.5%)}}
+@keyframes kenburns-c{from{transform:scale(1.07) translate(-1.4%,1.2%)}to{transform:scale(1.15) translate(1.4%,-1.8%)}}
+@keyframes kenburns-d{from{transform:scale(1.14) translate(-1.2%,-1%)}to{transform:scale(1.06) translate(1.2%,1.6%)}}
+/* hover shine sweep across the image */
+.anim-img-wrap::after{content:"";position:absolute;top:-20%;bottom:-20%;left:0;width:38%;pointer-events:none;
+  background:linear-gradient(115deg,transparent,rgba(255,255,255,.28),transparent);
+  transform:translateX(-220%) skewX(-18deg);opacity:0;transition:transform .9s ease,opacity .3s ease}
+@media(hover:hover) and (pointer:fine){
+  .anim-img-wrap:hover::after{transform:translateX(340%) skewX(-18deg);opacity:1}
+}
+
+/* Floating glass orbs/bubbles in the hero background */
+.hero>*:not(.hero-bubbles){position:relative;z-index:1}
+.hero-bubbles{position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:0}
+.hero-bubbles span{position:absolute;border-radius:50%;opacity:.55;
+  background:radial-gradient(circle at 32% 28%,rgba(255,255,255,.85),rgba(var(--a2l),.28) 42%,rgba(var(--a2),.10) 72%,transparent);
+  border:1px solid rgba(255,255,255,.35);
+  box-shadow:inset 0 1px 6px rgba(255,255,255,.55),0 10px 30px rgba(var(--a2),.22);
+  animation:hero-bubble-float 9s ease-in-out infinite alternate}
+.hero-bubbles span:nth-child(1){width:64px;height:64px;left:6%;top:16%}
+.hero-bubbles span:nth-child(2){width:34px;height:34px;left:14%;top:62%;animation-duration:7s;animation-delay:-2s}
+.hero-bubbles span:nth-child(3){width:88px;height:88px;right:7%;top:12%;animation-duration:11s;animation-delay:-4s}
+.hero-bubbles span:nth-child(4){width:42px;height:42px;right:15%;top:58%;animation-duration:8s;animation-delay:-1s}
+.hero-bubbles span:nth-child(5){width:24px;height:24px;left:44%;top:8%;animation-duration:6.5s;animation-delay:-3s}
+.hero-bubbles span:nth-child(6){width:52px;height:52px;right:38%;bottom:6%;animation-duration:10s;animation-delay:-5s}
+@keyframes hero-bubble-float{
+  from{transform:translate3d(0,10px,0) scale(1);opacity:.38}
+  to{transform:translate3d(0,-18px,0) scale(1.06);opacity:.62}}
+@media(max-width:760px){
+  .anim-img-wrap{border-radius:18px}
+  .hero-bubbles span:nth-child(3){width:56px;height:56px}
+  .hero-bubbles span:nth-child(1){width:42px;height:42px}
+  .hero-bubbles span:nth-child(5),.hero-bubbles span:nth-child(6){display:none}
+}
+@media(prefers-reduced-motion:reduce){
+  .logo-emblem-wrap::before,.logo-emblem-wrap::after,.logo-lockup-wrap::before,
+  .logo-shine,.hero-bubbles{display:none!important}
+  .logo-emblem-wrap .logo-img,.logo-lockup-wrap .footer-logo-img,
+  .anim-img-wrap .site-img{animation:none!important;transform:none}
+  .anim-img-wrap::after{display:none}
+}
+/* Ken Burns pauses off-screen (main.js toggles .in-view) */
+.anim-img-wrap:not(.in-view) .site-img{animation-play-state:paused}
+
+
+/* ---------- Space sync: service filter pills, showcase, quote actions ---------- */
+.filter-pills{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin:0 auto 34px}
+.filter-pill{font:inherit;font-weight:700;font-size:.92rem;cursor:pointer;color:var(--text);
+  padding:10px 20px;border-radius:999px;border:1px solid var(--border);
+  background:linear-gradient(145deg,var(--glass-strong),var(--glass-soft));
+  -webkit-backdrop-filter:var(--blur);backdrop-filter:var(--blur);
+  transition:transform .25s,border-color .25s,background .25s}
+.filter-pill:hover{transform:translateY(-2px);border-color:var(--border-bright)}
+.filter-pill.active{color:var(--btn-text);border-color:rgba(var(--a2l),.65);
+  background:linear-gradient(120deg,rgba(var(--a1),.94),rgba(var(--a2),.94) 55%,rgba(var(--a3),.94));
+  box-shadow:0 14px 34px rgba(var(--a2),.36), inset 0 1px 0 rgba(255,255,255,.45)}
+.card.hide{display:none}
+.showcase{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+.showcase-card{position:relative;border-radius:var(--radius);overflow:hidden;border:1px solid var(--border);
+  box-shadow:var(--shadow);background:linear-gradient(145deg,var(--glass-strong),var(--glass-soft));
+  -webkit-backdrop-filter:var(--blur);backdrop-filter:var(--blur)}
+.showcase-card .anim-img-wrap{border:0;border-radius:0;box-shadow:none;aspect-ratio:16/10}
+.showcase-card .site-img{border-radius:0}
+.showcase-body{padding:26px 28px 30px}
+.showcase-body h3{font-size:1.35rem;margin-bottom:8px}
+.showcase-body p{color:var(--muted)}
+@media(max-width:760px){.showcase{grid-template-columns:1fr}}
+.quote-actions{display:grid;gap:12px;margin-top:4px}
+.btn.whatsapp-send{background:linear-gradient(145deg,rgba(6,60,42,.94),rgba(4,44,32,.94));color:#4be38a;border-color:rgba(75,227,138,.45)}
+.nav-links .btn{padding:10px 22px}
+
+/* ---------- Space exact-copy header/theme details ---------- */
+.brand-text{display:flex;flex-direction:column;line-height:1.15}
+.brand-text small{letter-spacing:.14em;font-size:.68rem;color:var(--muted);font-weight:650}
+.logo-emblem-wrap::before{inset:-4px} /* orbit/ping ring like Space logo */
+@media(max-width:760px){.brand-text small{display:none}.nav-links a:not(.nav-cta){display:none}}
+.card-btn{margin-top:18px;padding:10px 22px;font-size:.92rem}
+footer{padding-bottom:150px} /* floating buttons never cover footer text */
+/* per-theme photo hue filters, like Space */
+html[data-theme="blueviolet"]{--img-filter:hue-rotate(12deg)}
+html[data-theme="vaporwave"]{--img-filter:hue-rotate(48deg);color-scheme:light}
+html[data-theme="cyan"]{--img-filter:hue-rotate(-28deg)}
+.anim-img-wrap .site-img{filter:var(--img-filter)}
+
+/* ---------- Compact fix (Nilesh 2026-12-27: images too big, footer empty space) ---------- */
+.hero{padding:56px 22px 44px}
+.hero p{margin-bottom:26px}
+.stats{margin-top:28px;gap:14px}
+.stat{padding:16px 28px;min-width:150px}
+.hero-img{max-width:740px;margin:30px auto 0;padding:8px;border-radius:24px}
+section{padding:48px 0}
+.sec-head{margin-bottom:32px}
+.grid{gap:18px}
+.card{padding:24px}
+.card .icon{width:54px;height:54px;font-size:1.7rem;margin-bottom:14px}
+.showcase{max-width:980px;margin:0 auto;gap:18px}
+.showcase-card .anim-img-wrap{aspect-ratio:16/9;max-height:250px}
+.showcase-body{padding:20px 22px 24px}
+.about-img{max-width:520px;margin:18px 0;padding:7px}
+.why{gap:32px}
+.panel{padding:28px}
+.contact{gap:32px}
+form.enquiry{padding:26px}
+.field{margin-bottom:12px}
+input,select,textarea{padding:11px 14px}
+.info-line{padding:12px 16px;margin-bottom:10px}
+footer{margin:18px auto 16px;padding:28px 26px 84px}
+.footer-grid{gap:32px}
+.footer-about p{margin:12px 0 16px}
+.footer-services h3{margin-bottom:12px}
+.footer-services ul{gap:8px 32px;line-height:1.5}
+.footer-bottom{margin-top:24px;padding-top:16px}
+.footer-logo-img{height:64px}
+@media(max-width:560px){.hero{padding:44px 18px 36px}section{padding:40px 0}footer{padding:24px 20px 84px}}
+
+/* ---------- Hero like Space screenshot (2026-12-27): text left, image card right ---------- */
+.hero{text-align:left;padding:44px 22px 40px}
+.hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:40px;align-items:center}
+.hero-copy h1{font-size:clamp(2.3rem,4.6vw,3.9rem);line-height:1.12;margin:0 0 20px;max-width:620px}
+.hero-copy p{margin:0 0 28px;max-width:560px;font-size:1.12rem}
+.hero .hero-cta{justify-content:flex-start}
+.btn-wa{background:linear-gradient(145deg,#22c55e,#16a34a);color:#fff;border-color:rgba(34,197,94,.6)}
+.phone-pill{display:inline-flex;align-items:center;margin-top:16px;padding:13px 26px;border-radius:16px;
+  font-weight:800;font-size:1.05rem;color:var(--text);border:1px solid var(--border);
+  background:linear-gradient(145deg,var(--glass-strong),var(--glass-soft));
+  -webkit-backdrop-filter:var(--blur);backdrop-filter:var(--blur)}
+.hero-card{margin:0;padding:12px;border-radius:28px;border:1px solid var(--border);
+  background:linear-gradient(145deg,var(--glass-strong),var(--glass-soft));
+  box-shadow:var(--shadow);-webkit-backdrop-filter:var(--blur);backdrop-filter:var(--blur)}
+.hero-card-img{aspect-ratio:16/10;border-radius:20px}
+.hero-card-cap{display:flex;align-items:center;gap:14px;padding:14px 8px 6px}
+.hero-cap-logo{width:52px;height:52px;border-radius:50%;object-fit:cover}
+.hero-card-cap b{display:block;letter-spacing:.16em;font-size:.95rem;color:var(--text)}
+.hero-card-cap small{color:var(--muted);letter-spacing:.08em}
+.hero .stats{margin-top:36px}
+@media(max-width:900px){.hero-grid{grid-template-columns:1fr;gap:28px}.hero-copy h1{max-width:none}}
+
+/* Images kept, Space-sized (not huge) */
+.showcase-card .anim-img-wrap{aspect-ratio:16/9;max-height:230px}
+.about-img{max-width:100%;margin:0 0 20px;aspect-ratio:16/9;padding:0}
+
+/* ---------- Logo a little bigger (Nilesh 2026-12-27: "moth kr thoda") ---------- */
+.footer-logo-img{height:92px;width:auto;max-width:min(340px,88vw);object-fit:contain}
+.logo-lockup-wrap{max-width:min(340px,88vw)}
+.logo-img{height:60px;width:60px}
+.hero-cap-logo{width:58px;height:58px}
+@media(max-width:760px){
+  .logo-img{height:48px;width:48px}
+  .footer-logo-img{height:80px;max-width:86vw}
+  .logo-lockup-wrap{max-width:86vw}
+}
+
+/* ---------- Overlay fix (Nilesh 2026-12-27: "he bagh overlay zal aahe") ----------
+   Root causes: grid tracks sized by min-content (long headings / form / image
+   panel forced columns wider than the .wrap container, pushing content past
+   the left edge), reveal translateY(24px) + hover translateY on panel/form
+   making neighbouring sections look overlapped, and tight section padding
+   after the compact pass. Fix: minmax(0,...) tracks + min-width:0 children,
+   no vertical transform on reveal/panel/form, clear gaps between sections. */
+html,body{overflow-x:clip;max-width:100%}
+.wrap{width:min(1160px,100%);margin-inline:auto}
+img,svg,video{max-width:100%}
+section{padding:56px 0;position:relative}
+#channels{padding-bottom:64px}
+#about{padding-top:64px}
+#faq{padding-bottom:64px}
+#contact{padding-top:64px}
+.grid{grid-template-columns:repeat(auto-fit,minmax(min(300px,100%),1fr))}
+.hero-grid{grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr)}
+.why{grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);align-items:start}
+.contact{grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr)}
+.showcase{grid-template-columns:repeat(2,minmax(0,1fr))}
+.footer-grid{grid-template-columns:minmax(0,1fr) minmax(0,1.4fr)}
+.hero-grid>*,.why>*,.contact>*,.showcase>*,.grid>*,.footer-grid>*{min-width:0}
+.why h2,.contact-info h2,.sec-head h2{overflow-wrap:break-word;hyphens:none}
+.panel,form.enquiry,.showcase-card,.card{max-width:100%}
+.about-img{width:100%}
+html.js .reveal{transform:none} /* fade only — no slide, no overlap look */
+.panel:hover,form.enquiry:hover{transform:none}
+.card:hover{transform:translateY(-4px)}
+@media(max-width:900px){.hero-grid{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:860px){
+  .why,.contact,.footer-grid{grid-template-columns:minmax(0,1fr)}
+  section{padding:44px 0}
+  #channels,#faq{padding-bottom:48px}
+  #about,#contact{padding-top:48px}
+}
+@media(max-width:760px){.showcase{grid-template-columns:minmax(0,1fr)}}

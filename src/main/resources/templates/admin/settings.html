@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <link rel="icon" type="image/png" th:href="@{/images/favicon.png}">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Site Settings — Admin</title>
+    <script>document.documentElement.setAttribute('data-theme','blueviolet');</script>
+    <link rel="stylesheet" th:href="@{/css/admin.css}">
+</head>
+<body>
+<div th:replace="~{admin/fragments :: topbar}"></div>
+<main>
+    <h1>Site Settings</h1>
+    <p class="sub">Edit the homepage headline and your contact details. Changes appear on the website immediately.</p>
+
+    <div class="flash" th:if="${message}" th:text="${message}"></div>
+
+    <div class="panel">
+        <form th:action="@{/admin/settings}" th:object="${settings}" method="post">
+            <div class="field">
+                <label for="heroTitle">Homepage headline</label>
+                <input id="heroTitle" type="text" th:field="*{heroTitle}">
+            </div>
+            <div class="field">
+                <label for="heroSubtitle">Homepage sub-headline</label>
+                <textarea id="heroSubtitle" rows="3" th:field="*{heroSubtitle}"></textarea>
+            </div>
+            <div class="field">
+                <label for="phone">Phone / WhatsApp</label>
+                <input id="phone" type="text" th:field="*{phone}" placeholder="+91 ...">
+            </div>
+            <div class="field">
+                <label for="email">Email</label>
+                <input id="email" type="email" th:field="*{email}" placeholder="info@thedigitalindia.com">
+            </div>
+            <div class="field">
+                <label for="address">Address</label>
+                <input id="address" type="text" th:field="*{address}" placeholder="Mumbai, India">
+            </div>
+            <button class="btn" type="submit">Save Settings</button>
+        </form>
+    </div>
+</main>
+<script th:src="@{/js/main.js}"></script>
+</body>
+</html>
